@@ -5,6 +5,10 @@ set(SOURCES
     vsgwithosg.cpp
 )
 
+if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
+    set(OPENGL_LIBRARIES ${OPENGL_gles2_LIBRARY})
+endif()
+
 add_executable(vsgwithosg ${SOURCES})
 
 target_include_directories(vsgwithosg PRIVATE ${OSG_INCLUDE_DIR})

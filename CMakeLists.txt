@@ -8,8 +8,12 @@ project(osg2vsg
 set(OSG2VSG_SOVERSION 0)
 SET(OSG2VSG_RELEASE_CANDIDATE 0)
 
-set(OpenGL_GL_PREFERENCE "GLVND")
-find_package(OpenGL REQUIRED)
+if (CMAKE_SYSTEM_NAME STREQUAL "QNX")
+    find_package(OpenGL COMPONENTS GLES2)
+else()
+    set(OpenGL_GL_PREFERENCE "GLVND")
+    find_package(OpenGL REQUIRED)
+endif()
 
 # Find OpenSceneGraph packages for reference
 # set preference for using modern OpenGL library.

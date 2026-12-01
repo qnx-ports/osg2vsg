@@ -2,6 +2,8 @@ find_package(OpenGL)
 
 if(WIN32)
     set(OPENGL_LIBRARY ${OPENGL_gl_LIBRARY})
+elseif(CMAKE_SYSTEM_NAME STREQUAL "QNX")
+    set(OPENGL_LIBRARY ${OPENGL_gles2_LIBRARY})
 else()
     set(OPENGL_LIBRARY OpenGL::GL)
 endif()
